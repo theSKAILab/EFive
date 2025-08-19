@@ -1,0 +1,1218 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pat: <http://www.semanticweb.org/pat/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pat:d.Patient.001 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.001 ;
+    pat:hasAge "70"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "69"^^xsd:integer ;
+    pat:hasWeight "159"^^xsd:integer .
+
+pat:d.Patient.002 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.001 ;
+    pat:hasAge "70"^^xsd:integer ;
+    pat:hasEyeColor "green"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "69"^^xsd:integer ;
+    pat:hasWeight "176"^^xsd:integer .
+
+pat:d.Patient.003 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.001 ;
+    pat:hasAge "53"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "64"^^xsd:integer ;
+    pat:hasWeight "204"^^xsd:integer .
+
+pat:d.Patient.004 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.002 ;
+    pat:hasAge "37"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "60"^^xsd:integer ;
+    pat:hasWeight "187"^^xsd:integer .
+
+pat:d.Patient.005 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.003 ;
+    pat:hasAge "32"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "67"^^xsd:integer ;
+    pat:hasWeight "146"^^xsd:integer .
+
+pat:d.Patient.006 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.003 ;
+    pat:hasAge "37"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "64"^^xsd:integer ;
+    pat:hasWeight "176"^^xsd:integer .
+
+pat:d.Patient.007 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.003 ;
+    pat:hasAge "5"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "43"^^xsd:integer ;
+    pat:hasWeight "47"^^xsd:integer .
+
+pat:d.Patient.008 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.004 ;
+    pat:hasAge "42"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "71"^^xsd:integer ;
+    pat:hasWeight "205"^^xsd:integer .
+
+pat:d.Patient.009 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.004 ;
+    pat:hasAge "43"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "65"^^xsd:integer ;
+    pat:hasWeight "185"^^xsd:integer .
+
+pat:d.Patient.010 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.004 ;
+    pat:hasAge "18"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "68"^^xsd:integer ;
+    pat:hasWeight "134"^^xsd:integer .
+
+pat:d.Patient.011 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.004 ;
+    pat:hasAge "9"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "56"^^xsd:integer ;
+    pat:hasWeight "72"^^xsd:integer .
+
+pat:d.Patient.012 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.005 ;
+    pat:hasAge "49"^^xsd:integer ;
+    pat:hasEyeColor "green"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "65"^^xsd:integer ;
+    pat:hasWeight "185"^^xsd:integer .
+
+pat:d.Patient.013 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.006 ;
+    pat:hasAge "65"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "69"^^xsd:integer ;
+    pat:hasWeight "208"^^xsd:integer .
+
+pat:d.Patient.014 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.007 ;
+    pat:hasAge "27"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "72"^^xsd:integer ;
+    pat:hasWeight "184"^^xsd:integer .
+
+pat:d.Patient.015 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.007 ;
+    pat:hasAge "32"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "67"^^xsd:integer ;
+    pat:hasWeight "179"^^xsd:integer .
+
+pat:d.Patient.016 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.008 ;
+    pat:hasAge "64"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "71"^^xsd:integer ;
+    pat:hasWeight "191"^^xsd:integer .
+
+pat:d.Patient.017 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.008 ;
+    pat:hasAge "66"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "60"^^xsd:integer ;
+    pat:hasWeight "134"^^xsd:integer .
+
+pat:d.Patient.018 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.009 ;
+    pat:hasAge "46"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "65"^^xsd:integer ;
+    pat:hasWeight "156"^^xsd:integer .
+
+pat:d.Patient.019 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.009 ;
+    pat:hasAge "10"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "50"^^xsd:integer ;
+    pat:hasWeight "95"^^xsd:integer .
+
+pat:d.Patient.020 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.009 ;
+    pat:hasAge "12"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "57"^^xsd:integer ;
+    pat:hasWeight "77"^^xsd:integer .
+
+pat:d.Patient.021 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.009 ;
+    pat:hasAge "8"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "48"^^xsd:integer ;
+    pat:hasWeight "59"^^xsd:integer .
+
+pat:d.Patient.022 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.010 ;
+    pat:hasAge "34"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "70"^^xsd:integer ;
+    pat:hasWeight "214"^^xsd:integer .
+
+pat:d.Patient.023 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.011 ;
+    pat:hasAge "36"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "64"^^xsd:integer ;
+    pat:hasWeight "193"^^xsd:integer .
+
+pat:d.Patient.024 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.011 ;
+    pat:hasAge "37"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "66"^^xsd:integer ;
+    pat:hasWeight "136"^^xsd:integer .
+
+pat:d.Patient.025 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.011 ;
+    pat:hasAge "10"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "54"^^xsd:integer ;
+    pat:hasWeight "58"^^xsd:integer .
+
+pat:d.Patient.026 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.011 ;
+    pat:hasAge "9"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "53"^^xsd:integer ;
+    pat:hasWeight "73"^^xsd:integer .
+
+pat:d.Patient.027 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.012 ;
+    pat:hasAge "84"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "66"^^xsd:integer ;
+    pat:hasWeight "156"^^xsd:integer .
+
+pat:d.Patient.028 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.012 ;
+    pat:hasAge "81"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "69"^^xsd:integer ;
+    pat:hasWeight "203"^^xsd:integer .
+
+pat:d.Patient.029 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.012 ;
+    pat:hasAge "75"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "72"^^xsd:integer ;
+    pat:hasWeight "193"^^xsd:integer .
+
+pat:d.Patient.030 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.013 ;
+    pat:hasAge "44"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "67"^^xsd:integer ;
+    pat:hasWeight "155"^^xsd:integer .
+
+pat:d.Patient.031 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.013 ;
+    pat:hasAge "7"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "54"^^xsd:integer ;
+    pat:hasWeight "59"^^xsd:integer .
+
+pat:d.Patient.032 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.014 ;
+    pat:hasAge "24"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "63"^^xsd:integer ;
+    pat:hasWeight "106"^^xsd:integer .
+
+pat:d.Patient.033 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.015 ;
+    pat:hasAge "35"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "63"^^xsd:integer ;
+    pat:hasWeight "141"^^xsd:integer .
+
+pat:d.Patient.034 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.015 ;
+    pat:hasAge "31"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "67"^^xsd:integer ;
+    pat:hasWeight "192"^^xsd:integer .
+
+pat:d.Patient.035 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.015 ;
+    pat:hasAge "10"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "51"^^xsd:integer ;
+    pat:hasWeight "75"^^xsd:integer .
+
+pat:d.Patient.036 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.016 ;
+    pat:hasAge "23"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "62"^^xsd:integer ;
+    pat:hasWeight "107"^^xsd:integer .
+
+pat:d.Patient.037 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.017 ;
+    pat:hasAge "78"^^xsd:integer ;
+    pat:hasEyeColor "hazel"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "63"^^xsd:integer ;
+    pat:hasWeight "210"^^xsd:integer .
+
+pat:d.Patient.038 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.017 ;
+    pat:hasAge "82"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "64"^^xsd:integer ;
+    pat:hasWeight "116"^^xsd:integer .
+
+pat:d.Patient.039 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.018 ;
+    pat:hasAge "40"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "70"^^xsd:integer ;
+    pat:hasWeight "218"^^xsd:integer .
+
+pat:d.Patient.040 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.018 ;
+    pat:hasAge "18"^^xsd:integer ;
+    pat:hasEyeColor "hazel"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "69"^^xsd:integer ;
+    pat:hasWeight "153"^^xsd:integer .
+
+pat:d.Patient.041 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.019 ;
+    pat:hasAge "41"^^xsd:integer ;
+    pat:hasEyeColor "green"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "65"^^xsd:integer ;
+    pat:hasWeight "165"^^xsd:integer .
+
+pat:d.Patient.042 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.019 ;
+    pat:hasAge "41"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "65"^^xsd:integer ;
+    pat:hasWeight "132"^^xsd:integer .
+
+pat:d.Patient.043 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.019 ;
+    pat:hasAge "10"^^xsd:integer ;
+    pat:hasEyeColor "hazel"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "53"^^xsd:integer ;
+    pat:hasWeight "65"^^xsd:integer .
+
+pat:d.Patient.044 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.019 ;
+    pat:hasAge "8"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "52"^^xsd:integer ;
+    pat:hasWeight "79"^^xsd:integer .
+
+pat:d.Patient.045 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.020 ;
+    pat:hasAge "47"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "67"^^xsd:integer ;
+    pat:hasWeight "142"^^xsd:integer .
+
+pat:d.Patient.046 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.020 ;
+    pat:hasAge "48"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "69"^^xsd:integer ;
+    pat:hasWeight "154"^^xsd:integer .
+
+pat:d.Patient.047 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.020 ;
+    pat:hasAge "16"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "65"^^xsd:integer ;
+    pat:hasWeight "114"^^xsd:integer .
+
+pat:d.Patient.048 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.020 ;
+    pat:hasAge "15"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "66"^^xsd:integer ;
+    pat:hasWeight "100"^^xsd:integer .
+
+pat:d.Patient.049 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.020 ;
+    pat:hasAge "9"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "56"^^xsd:integer ;
+    pat:hasWeight "72"^^xsd:integer .
+
+pat:d.Patient.050 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.021 ;
+    pat:hasAge "59"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "59"^^xsd:integer ;
+    pat:hasWeight "188"^^xsd:integer .
+
+pat:d.Patient.051 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.022 ;
+    pat:hasAge "49"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "66"^^xsd:integer ;
+    pat:hasWeight "187"^^xsd:integer .
+
+pat:d.Patient.052 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.022 ;
+    pat:hasAge "5"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "47"^^xsd:integer ;
+    pat:hasWeight "39"^^xsd:integer .
+
+pat:d.Patient.053 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.022 ;
+    pat:hasAge "10"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "51"^^xsd:integer ;
+    pat:hasWeight "68"^^xsd:integer .
+
+pat:d.Patient.054 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.022 ;
+    pat:hasAge "16"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "67"^^xsd:integer ;
+    pat:hasWeight "149"^^xsd:integer .
+
+pat:d.Patient.055 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.023 ;
+    pat:hasAge "62"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "63"^^xsd:integer ;
+    pat:hasWeight "106"^^xsd:integer .
+
+pat:d.Patient.056 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.023 ;
+    pat:hasAge "63"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "60"^^xsd:integer ;
+    pat:hasWeight "185"^^xsd:integer .
+
+pat:d.Patient.057 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.023 ;
+    pat:hasAge "51"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "66"^^xsd:integer ;
+    pat:hasWeight "133"^^xsd:integer .
+
+pat:d.Patient.058 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.024 ;
+    pat:hasAge "35"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "64"^^xsd:integer ;
+    pat:hasWeight "206"^^xsd:integer .
+
+pat:d.Patient.059 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.024 ;
+    pat:hasAge "31"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "66"^^xsd:integer ;
+    pat:hasWeight "191"^^xsd:integer .
+
+pat:d.Patient.060 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.024 ;
+    pat:hasAge "8"^^xsd:integer ;
+    pat:hasEyeColor "hazel"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "54"^^xsd:integer ;
+    pat:hasWeight "52"^^xsd:integer .
+
+pat:d.Patient.061 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.024 ;
+    pat:hasAge "5"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "45"^^xsd:integer ;
+    pat:hasWeight "56"^^xsd:integer .
+
+pat:d.Patient.062 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.025 ;
+    pat:hasAge "34"^^xsd:integer ;
+    pat:hasEyeColor "hazel"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "70"^^xsd:integer ;
+    pat:hasWeight "205"^^xsd:integer .
+
+pat:d.Patient.063 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.025 ;
+    pat:hasAge "5"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "47"^^xsd:integer ;
+    pat:hasWeight "50"^^xsd:integer .
+
+pat:d.Patient.064 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.025 ;
+    pat:hasAge "11"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "63"^^xsd:integer ;
+    pat:hasWeight "122"^^xsd:integer .
+
+pat:d.Patient.065 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.025 ;
+    pat:hasAge "8"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "48"^^xsd:integer ;
+    pat:hasWeight "77"^^xsd:integer .
+
+pat:d.Patient.066 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.026 ;
+    pat:hasAge "30"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "66"^^xsd:integer ;
+    pat:hasWeight "168"^^xsd:integer .
+
+pat:d.Patient.067 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.026 ;
+    pat:hasAge "6"^^xsd:integer ;
+    pat:hasEyeColor "hazel"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "44"^^xsd:integer ;
+    pat:hasWeight "55"^^xsd:integer .
+
+pat:d.Patient.068 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.026 ;
+    pat:hasAge "5"^^xsd:integer ;
+    pat:hasEyeColor "green"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "49"^^xsd:integer ;
+    pat:hasWeight "59"^^xsd:integer .
+
+pat:d.Patient.069 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.026 ;
+    pat:hasAge "4"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "42"^^xsd:integer ;
+    pat:hasWeight "35"^^xsd:integer .
+
+pat:d.Patient.070 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.027 ;
+    pat:hasAge "36"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "61"^^xsd:integer ;
+    pat:hasWeight "196"^^xsd:integer .
+
+pat:d.Patient.071 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.027 ;
+    pat:hasAge "6"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "49"^^xsd:integer ;
+    pat:hasWeight "48"^^xsd:integer .
+
+pat:d.Patient.072 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.027 ;
+    pat:hasAge "8"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "48"^^xsd:integer ;
+    pat:hasWeight "49"^^xsd:integer .
+
+pat:d.Patient.073 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.028 ;
+    pat:hasAge "48"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "68"^^xsd:integer ;
+    pat:hasWeight "162"^^xsd:integer .
+
+pat:d.Patient.074 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.028 ;
+    pat:hasAge "5"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "46"^^xsd:integer ;
+    pat:hasWeight "39"^^xsd:integer .
+
+pat:d.Patient.075 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.028 ;
+    pat:hasAge "12"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "63"^^xsd:integer ;
+    pat:hasWeight "111"^^xsd:integer .
+
+pat:d.Patient.076 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.029 ;
+    pat:hasAge "42"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "68"^^xsd:integer ;
+    pat:hasWeight "158"^^xsd:integer .
+
+pat:d.Patient.077 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.029 ;
+    pat:hasAge "14"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "61"^^xsd:integer ;
+    pat:hasWeight "140"^^xsd:integer .
+
+pat:d.Patient.078 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.029 ;
+    pat:hasAge "18"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "70"^^xsd:integer ;
+    pat:hasWeight "117"^^xsd:integer .
+
+pat:d.Patient.079 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.029 ;
+    pat:hasAge "9"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "55"^^xsd:integer ;
+    pat:hasWeight "90"^^xsd:integer .
+
+pat:d.Patient.080 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.029 ;
+    pat:hasAge "13"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "60"^^xsd:integer ;
+    pat:hasWeight "123"^^xsd:integer .
+
+pat:d.Patient.081 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.030 ;
+    pat:hasAge "51"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "73"^^xsd:integer ;
+    pat:hasWeight "137"^^xsd:integer .
+
+pat:d.Patient.082 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.031 ;
+    pat:hasAge "54"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "61"^^xsd:integer ;
+    pat:hasWeight "208"^^xsd:integer .
+
+pat:d.Patient.083 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.031 ;
+    pat:hasAge "8"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "50"^^xsd:integer ;
+    pat:hasWeight "69"^^xsd:integer .
+
+pat:d.Patient.084 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.031 ;
+    pat:hasAge "15"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "66"^^xsd:integer ;
+    pat:hasWeight "124"^^xsd:integer .
+
+pat:d.Patient.085 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.031 ;
+    pat:hasAge "10"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "58"^^xsd:integer ;
+    pat:hasWeight "65"^^xsd:integer .
+
+pat:d.Patient.086 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.032 ;
+    pat:hasAge "51"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "61"^^xsd:integer ;
+    pat:hasWeight "114"^^xsd:integer .
+
+pat:d.Patient.087 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.032 ;
+    pat:hasAge "19"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "71"^^xsd:integer ;
+    pat:hasWeight "205"^^xsd:integer .
+
+pat:d.Patient.088 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.032 ;
+    pat:hasAge "10"^^xsd:integer ;
+    pat:hasEyeColor "hazel"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "54"^^xsd:integer ;
+    pat:hasWeight "99"^^xsd:integer .
+
+pat:d.Patient.089 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.032 ;
+    pat:hasAge "15"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "64"^^xsd:integer ;
+    pat:hasWeight "126"^^xsd:integer .
+
+pat:d.Patient.090 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.033 ;
+    pat:hasAge "72"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "68"^^xsd:integer ;
+    pat:hasWeight "134"^^xsd:integer .
+
+pat:d.Patient.091 a pat:PatientGeriatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.033 ;
+    pat:hasAge "76"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "71"^^xsd:integer ;
+    pat:hasWeight "197"^^xsd:integer .
+
+pat:d.Patient.092 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.034 ;
+    pat:hasAge "33"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "64"^^xsd:integer ;
+    pat:hasWeight "123"^^xsd:integer .
+
+pat:d.Patient.093 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.034 ;
+    pat:hasAge "32"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "61"^^xsd:integer ;
+    pat:hasWeight "163"^^xsd:integer .
+
+pat:d.Patient.094 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.034 ;
+    pat:hasAge "6"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "48"^^xsd:integer ;
+    pat:hasWeight "43"^^xsd:integer .
+
+pat:d.Patient.095 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.035 ;
+    pat:hasAge "40"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "62"^^xsd:integer ;
+    pat:hasWeight "174"^^xsd:integer .
+
+pat:d.Patient.096 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.035 ;
+    pat:hasAge "39"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "61"^^xsd:integer ;
+    pat:hasWeight "118"^^xsd:integer .
+
+pat:d.Patient.097 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.035 ;
+    pat:hasAge "11"^^xsd:integer ;
+    pat:hasEyeColor "blue"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "55"^^xsd:integer ;
+    pat:hasWeight "106"^^xsd:integer .
+
+pat:d.Patient.098 a pat:PatientPediatric,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.035 ;
+    pat:hasAge "16"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "68"^^xsd:integer ;
+    pat:hasWeight "160"^^xsd:integer .
+
+pat:d.Patient.099 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.036 ;
+    pat:hasAge "43"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "70"^^xsd:integer ;
+    pat:hasWeight "200"^^xsd:integer .
+
+pat:d.Patient.100 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.037 ;
+    pat:hasAge "55"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "64"^^xsd:integer ;
+    pat:hasWeight "167"^^xsd:integer .
+
+pat:d.Patient.101 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.037 ;
+    pat:hasAge "52"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "female"^^xsd:string ;
+    pat:hasHeight "63"^^xsd:integer ;
+    pat:hasWeight "207"^^xsd:integer .
+
+pat:d.Patient.102 a pat:PatientAdult,
+        owl:NamedIndividual ;
+    pat:hasAddress pat:d.Address.037 ;
+    pat:hasAge "50"^^xsd:integer ;
+    pat:hasEyeColor "brown"^^xsd:string ;
+    pat:hasGender "male"^^xsd:string ;
+    pat:hasHeight "69"^^xsd:integer ;
+    pat:hasWeight "223"^^xsd:integer .
+
+pat:d.Address.002 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Old Town"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Main Street"^^xsd:string ;
+    pat:hasStreetNumber "468"^^xsd:string ;
+    pat:hasZIP "04468"^^xsd:string .
+
+pat:d.Address.005 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Veazie"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Main Street"^^xsd:string ;
+    pat:hasStreetNumber "304"^^xsd:string ;
+    pat:hasZIP "04401"^^xsd:string .
+
+pat:d.Address.006 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Eddington"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Center Avenue"^^xsd:string ;
+    pat:hasStreetNumber "206"^^xsd:string ;
+    pat:hasZIP "04428"^^xsd:string .
+
+pat:d.Address.010 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bradley"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Washington Street"^^xsd:string ;
+    pat:hasStreetNumber "84"^^xsd:string ;
+    pat:hasZIP "04411"^^xsd:string .
+
+pat:d.Address.014 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bradley"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "1st Street"^^xsd:string ;
+    pat:hasStreetNumber "29"^^xsd:string ;
+    pat:hasZIP "04411"^^xsd:string .
+
+pat:d.Address.016 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Eddington"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Oak Street"^^xsd:string ;
+    pat:hasStreetNumber "80"^^xsd:string ;
+    pat:hasZIP "04428"^^xsd:string .
+
+pat:d.Address.021 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Veazie"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "2nd Street"^^xsd:string ;
+    pat:hasStreetNumber "440"^^xsd:string ;
+    pat:hasZIP "04401"^^xsd:string .
+
+pat:d.Address.030 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Orono"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Washington Street"^^xsd:string ;
+    pat:hasStreetNumber "194"^^xsd:string ;
+    pat:hasZIP "04473"^^xsd:string .
+
+pat:d.Address.036 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Old Town"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "4th Street"^^xsd:string ;
+    pat:hasStreetNumber "455"^^xsd:string ;
+    pat:hasZIP "04468"^^xsd:string .
+
+pat:d.Address.007 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Orono"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Center Avenue"^^xsd:string ;
+    pat:hasStreetNumber "417"^^xsd:string ;
+    pat:hasZIP "04473"^^xsd:string .
+
+pat:d.Address.008 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Old Town"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Washington Street"^^xsd:string ;
+    pat:hasStreetNumber "44"^^xsd:string ;
+    pat:hasZIP "04468"^^xsd:string .
+
+pat:d.Address.013 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Veazie"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "1st Street"^^xsd:string ;
+    pat:hasStreetNumber "351"^^xsd:string ;
+    pat:hasZIP "04401"^^xsd:string .
+
+pat:d.Address.017 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bangor"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "5th Street"^^xsd:string ;
+    pat:hasStreetNumber "51"^^xsd:string ;
+    pat:hasZIP "04402"^^xsd:string .
+
+pat:d.Address.018 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Orono"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Walnut Street"^^xsd:string ;
+    pat:hasStreetNumber "212"^^xsd:string ;
+    pat:hasZIP "04473"^^xsd:string .
+
+pat:d.Address.033 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Eddington"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Main Street"^^xsd:string ;
+    pat:hasStreetNumber "230"^^xsd:string ;
+    pat:hasZIP "04428"^^xsd:string .
+
+pat:d.Address.001 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bradley"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Lincoln Street"^^xsd:string ;
+    pat:hasStreetNumber "110"^^xsd:string ;
+    pat:hasZIP "04411"^^xsd:string .
+
+pat:d.Address.003 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bradley"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Walnut Street"^^xsd:string ;
+    pat:hasStreetNumber "102"^^xsd:string ;
+    pat:hasZIP "04411"^^xsd:string .
+
+pat:d.Address.012 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Orono"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "4th Street"^^xsd:string ;
+    pat:hasStreetNumber "4"^^xsd:string ;
+    pat:hasZIP "04473"^^xsd:string .
+
+pat:d.Address.015 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Eddington"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Washington Street"^^xsd:string ;
+    pat:hasStreetNumber "8"^^xsd:string ;
+    pat:hasZIP "04428"^^xsd:string .
+
+pat:d.Address.023 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Old Town"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Walnut Street"^^xsd:string ;
+    pat:hasStreetNumber "453"^^xsd:string ;
+    pat:hasZIP "04468"^^xsd:string .
+
+pat:d.Address.027 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bradley"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Walnut Street"^^xsd:string ;
+    pat:hasStreetNumber "318"^^xsd:string ;
+    pat:hasZIP "04411"^^xsd:string .
+
+pat:d.Address.028 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bangor"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "5th Street"^^xsd:string ;
+    pat:hasStreetNumber "390"^^xsd:string ;
+    pat:hasZIP "04402"^^xsd:string .
+
+pat:d.Address.034 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Veazie"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Elm Street"^^xsd:string ;
+    pat:hasStreetNumber "83"^^xsd:string ;
+    pat:hasZIP "04401"^^xsd:string .
+
+pat:d.Address.037 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bradley"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Elm Street"^^xsd:string ;
+    pat:hasStreetNumber "239"^^xsd:string ;
+    pat:hasZIP "04411"^^xsd:string .
+
+pat:d.Address.004 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Eddington"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Church Street"^^xsd:string ;
+    pat:hasStreetNumber "424"^^xsd:string ;
+    pat:hasZIP "04428"^^xsd:string .
+
+pat:d.Address.009 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Veazie"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Church Street"^^xsd:string ;
+    pat:hasStreetNumber "364"^^xsd:string ;
+    pat:hasZIP "04401"^^xsd:string .
+
+pat:d.Address.011 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Orono"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Main Street"^^xsd:string ;
+    pat:hasStreetNumber "361"^^xsd:string ;
+    pat:hasZIP "04473"^^xsd:string .
+
+pat:d.Address.019 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bangor"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Walnut Street"^^xsd:string ;
+    pat:hasStreetNumber "214"^^xsd:string ;
+    pat:hasZIP "04402"^^xsd:string .
+
+pat:d.Address.022 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bradley"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Church Street"^^xsd:string ;
+    pat:hasStreetNumber "386"^^xsd:string ;
+    pat:hasZIP "04411"^^xsd:string .
+
+pat:d.Address.024 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Old Town"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "4th Street"^^xsd:string ;
+    pat:hasStreetNumber "447"^^xsd:string ;
+    pat:hasZIP "04468"^^xsd:string .
+
+pat:d.Address.025 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Orono"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Park Street"^^xsd:string ;
+    pat:hasStreetNumber "27"^^xsd:string ;
+    pat:hasZIP "04473"^^xsd:string .
+
+pat:d.Address.026 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Bradley"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Oak Street"^^xsd:string ;
+    pat:hasStreetNumber "131"^^xsd:string ;
+    pat:hasZIP "04411"^^xsd:string .
+
+pat:d.Address.031 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Old Town"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "4th Street"^^xsd:string ;
+    pat:hasStreetNumber "353"^^xsd:string ;
+    pat:hasZIP "04468"^^xsd:string .
+
+pat:d.Address.032 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Orono"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Maple Street"^^xsd:string ;
+    pat:hasStreetNumber "449"^^xsd:string ;
+    pat:hasZIP "04473"^^xsd:string .
+
+pat:d.Address.035 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Old Town"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "2nd Street"^^xsd:string ;
+    pat:hasStreetNumber "391"^^xsd:string ;
+    pat:hasZIP "04468"^^xsd:string .
+
+pat:d.Address.020 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Veazie"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "2nd Street"^^xsd:string ;
+    pat:hasStreetNumber "290"^^xsd:string ;
+    pat:hasZIP "04401"^^xsd:string .
+
+pat:d.Address.029 a pat:Address,
+        owl:NamedIndividual ;
+    pat:hasCity "Eddington"^^xsd:string ;
+    pat:hasState "ME"^^xsd:string ;
+    pat:hasStreetName "Walnut Street"^^xsd:string ;
+    pat:hasStreetNumber "375"^^xsd:string ;
+    pat:hasZIP "04428"^^xsd:string .
+

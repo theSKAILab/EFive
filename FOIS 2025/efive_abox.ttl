@@ -1,0 +1,1728 @@
+##################################################
+#     EyeColor example
+#          class = :Patient
+#          aggregateVariable = :hasEyeColor
+#          measurementScale = :NominalScale
+##################################################
+
+pat:e5.Patient.EyeColor rdf:type efive:StatisticalSummary ;
+						efive:hasSummaryDescription pat:e5.Patient.EyeColor.SummaryDesc ;
+						stad:hasBaseDataset pat:e5.Patient.EyeColor.Dataset ;
+						efive:hasMode pat:e5.Patient.EyeColor.Mode .
+
+pat:e5.Patient.EyeColor.SummaryDesc rdf:type efive:SummaryDescription ;
+									efive:aggregateVariable pat:e5.Patient.EyeColor.SummaryDesc.AggVar ;
+									efive:dateOfSummary "2025-07-25"^^xsd:date ;
+									efive:sizeOfDataset "102"^^xsd:integer .
+
+pat:e5.Patient.EyeColor.SummaryDesc.AggVar rdf:type efive:NominalAggregateVariable ;
+										   efive:hasVariableName "pat:hasEyeColor"^^xsd:string ;
+										   efive:hasScale efive:NominalScale .
+
+pat:e5.Patient.EyeColor.Dataset rdf:type stad:Dataset ;
+								stad:hasDatasetDescription pat:e5.Patient.EyeColor.DatasetDesc .
+
+pat:e5.Patient.EyeColor.DatasetDesc rdf:type stad:DatasetDescription ;
+									efive:datasetRepresentation "pat:Patient"^^xsd:string ;
+									efive:aggregateClass "pat:Patient"^^xsd:string .
+
+pat:e5.Patient.EyeColor.Mode rdf:type efive:Mode ;
+							 rdf:type stad:QualitativeDatapoint ;
+							 stad:hasQualitativeValue pat:e5.Patient.EyeColor.Mode.QV ;
+							 stad:hasQualityKind efive:ColorQK ;
+							 stad:hasTransformationKind efive:ModeCalculation ;
+							 stad:generatedBy efive:ModeExecution ;
+							 stad:hasBaseDataset pat:e5.Patient.EyeColor.Dataset .
+								
+pat:e5.Patient.EyeColor.Mode.QV rdf:type stad:QualitativeValue ;
+								qudt:value "brown"^^xsd:string .
+
+
+##################################################
+#     Age example
+#          class = :Patient
+#          filter = :hasAddress/:hasZIP
+#          filter = :hasGender
+#          aggregateVariable = :hasAge
+#          measurementScale = :RatioScale
+##################################################
+
+pat:e5.Patient.Age.04411_male rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04411_male.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04411_male.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04411_male.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04411_male.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04411_male.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04411_male.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04411_male.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04411_male.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04411_male.UpperFence .
+
+pat:e5.Patient.Age.04411_male.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04411_male.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "6"^^xsd:integer .
+
+pat:e5.Patient.Age.04411_male.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04411_male.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04411_male.DatasetDesc .
+
+pat:e5.Patient.Age.04411_male.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04411_male rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "male"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04411"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04411"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender male"^^xsd:string .
+
+pat:e5.Patient.Age.04411_male.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04411_male.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset .
+								
+pat:e5.Patient.Age.04411_male.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "5"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04411_male.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04411_male.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset .
+								 
+pat:e5.Patient.Age.04411_male.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "16"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04411_male.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04411_male.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset .
+								 
+pat:e5.Patient.Age.04411_male.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "42.0"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04411_male.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04411_male.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset .
+								 
+pat:e5.Patient.Age.04411_male.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "70"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04411_male.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04411_male.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset .
+								  
+pat:e5.Patient.Age.04411_male.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "70"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04411_male.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04411_male.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset .
+										 
+pat:e5.Patient.Age.04411_male.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-65.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04411_male.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04411_male.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset .
+										 
+pat:e5.Patient.Age.04411_male.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "151.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04411_male.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04411_male.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04411_male.Dataset .
+								  
+pat:e5.Patient.Age.04411_male.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "54"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04411_female rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04411_female.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04411_female.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04411_female.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04411_female.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04411_female.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04411_female.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04411_female.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04411_female.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04411_female.UpperFence .
+
+pat:e5.Patient.Age.04411_female.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04411_female.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "16"^^xsd:integer .
+
+pat:e5.Patient.Age.04411_female.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04411_female.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04411_female.DatasetDesc .
+
+pat:e5.Patient.Age.04411_female.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04411_female rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "female"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04411"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04411"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender female"^^xsd:string .
+
+pat:e5.Patient.Age.04411_female.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04411_female.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset .
+								
+pat:e5.Patient.Age.04411_female.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "4"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04411_female.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04411_female.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset .
+								 
+pat:e5.Patient.Age.04411_female.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "6.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04411_female.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04411_female.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset .
+								 
+pat:e5.Patient.Age.04411_female.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "27.0"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04411_female.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04411_female.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset .
+								 
+pat:e5.Patient.Age.04411_female.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "43.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04411_female.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04411_female.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset .
+								  
+pat:e5.Patient.Age.04411_female.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "55"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04411_female.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04411_female.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset .
+										 
+pat:e5.Patient.Age.04411_female.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-49.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04411_female.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04411_female.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset .
+										 
+pat:e5.Patient.Age.04411_female.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "98.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04411_female.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04411_female.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04411_female.Dataset .
+								  
+pat:e5.Patient.Age.04411_female.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "37.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04468_male rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04468_male.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04468_male.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04468_male.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04468_male.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04468_male.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04468_male.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04468_male.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04468_male.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04468_male.UpperFence .
+
+pat:e5.Patient.Age.04468_male.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04468_male.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "7"^^xsd:integer .
+
+pat:e5.Patient.Age.04468_male.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04468_male.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04468_male.DatasetDesc .
+
+pat:e5.Patient.Age.04468_male.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04468_male rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "male"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04468"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04468"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender male"^^xsd:string .
+
+pat:e5.Patient.Age.04468_male.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04468_male.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset .
+								
+pat:e5.Patient.Age.04468_male.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "8"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04468_male.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04468_male.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset .
+								 
+pat:e5.Patient.Age.04468_male.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "10"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04468_male.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04468_male.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset .
+								 
+pat:e5.Patient.Age.04468_male.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "16"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04468_male.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04468_male.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset .
+								 
+pat:e5.Patient.Age.04468_male.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "51"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04468_male.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04468_male.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset .
+								  
+pat:e5.Patient.Age.04468_male.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "64"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04468_male.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04468_male.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset .
+										 
+pat:e5.Patient.Age.04468_male.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-51.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04468_male.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04468_male.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset .
+										 
+pat:e5.Patient.Age.04468_male.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "112.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04468_male.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04468_male.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04468_male.Dataset .
+								  
+pat:e5.Patient.Age.04468_male.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "41"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04468_female rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04468_female.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04468_female.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04468_female.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04468_female.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04468_female.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04468_female.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04468_female.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04468_female.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04468_female.UpperFence .
+
+pat:e5.Patient.Age.04468_female.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04468_female.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "12"^^xsd:integer .
+
+pat:e5.Patient.Age.04468_female.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04468_female.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04468_female.DatasetDesc .
+
+pat:e5.Patient.Age.04468_female.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04468_female rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "female"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04468"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04468"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender female"^^xsd:string .
+
+pat:e5.Patient.Age.04468_female.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04468_female.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset .
+								
+pat:e5.Patient.Age.04468_female.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "5"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04468_female.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04468_female.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset .
+								 
+pat:e5.Patient.Age.04468_female.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "21.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04468_female.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04468_female.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset .
+								 
+pat:e5.Patient.Age.04468_female.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "38.0"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04468_female.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04468_female.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset .
+								 
+pat:e5.Patient.Age.04468_female.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "58.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04468_female.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04468_female.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset .
+								  
+pat:e5.Patient.Age.04468_female.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "66"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04468_female.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04468_female.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset .
+										 
+pat:e5.Patient.Age.04468_female.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-34.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04468_female.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04468_female.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset .
+										 
+pat:e5.Patient.Age.04468_female.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "113.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04468_female.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04468_female.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04468_female.Dataset .
+								  
+pat:e5.Patient.Age.04468_female.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "37.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04428_male rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04428_male.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04428_male.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04428_male.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04428_male.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04428_male.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04428_male.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04428_male.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04428_male.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04428_male.UpperFence .
+
+pat:e5.Patient.Age.04428_male.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04428_male.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "11"^^xsd:integer .
+
+pat:e5.Patient.Age.04428_male.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04428_male.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04428_male.DatasetDesc .
+
+pat:e5.Patient.Age.04428_male.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04428_male rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "male"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04428"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04428"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender male"^^xsd:string .
+
+pat:e5.Patient.Age.04428_male.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04428_male.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset .
+								
+pat:e5.Patient.Age.04428_male.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "9"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04428_male.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04428_male.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset .
+								 
+pat:e5.Patient.Age.04428_male.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "14"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04428_male.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04428_male.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset .
+								 
+pat:e5.Patient.Age.04428_male.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "42"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04428_male.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04428_male.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset .
+								 
+pat:e5.Patient.Age.04428_male.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "65"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04428_male.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04428_male.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset .
+								  
+pat:e5.Patient.Age.04428_male.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "76"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04428_male.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04428_male.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset .
+										 
+pat:e5.Patient.Age.04428_male.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-62.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04428_male.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04428_male.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset .
+										 
+pat:e5.Patient.Age.04428_male.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "141.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04428_male.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04428_male.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04428_male.Dataset .
+								  
+pat:e5.Patient.Age.04428_male.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "51"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04428_female rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04428_female.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04428_female.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04428_female.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04428_female.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04428_female.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04428_female.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04428_female.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04428_female.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04428_female.UpperFence .
+
+pat:e5.Patient.Age.04428_female.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04428_female.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "5"^^xsd:integer .
+
+pat:e5.Patient.Age.04428_female.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04428_female.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04428_female.DatasetDesc .
+
+pat:e5.Patient.Age.04428_female.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04428_female rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "female"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04428"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04428"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender female"^^xsd:string .
+
+pat:e5.Patient.Age.04428_female.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04428_female.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset .
+								
+pat:e5.Patient.Age.04428_female.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "9"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04428_female.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04428_female.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset .
+								 
+pat:e5.Patient.Age.04428_female.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "13"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04428_female.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04428_female.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset .
+								 
+pat:e5.Patient.Age.04428_female.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "18"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04428_female.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04428_female.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset .
+								 
+pat:e5.Patient.Age.04428_female.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "23"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04428_female.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04428_female.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset .
+								  
+pat:e5.Patient.Age.04428_female.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "35"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04428_female.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04428_female.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset .
+										 
+pat:e5.Patient.Age.04428_female.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-2.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04428_female.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04428_female.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset .
+										 
+pat:e5.Patient.Age.04428_female.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "38.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04428_female.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04428_female.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04428_female.Dataset .
+								  
+pat:e5.Patient.Age.04428_female.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "10"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04401_male rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04401_male.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04401_male.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04401_male.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04401_male.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04401_male.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04401_male.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04401_male.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04401_male.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04401_male.UpperFence .
+
+pat:e5.Patient.Age.04401_male.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04401_male.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "4"^^xsd:integer .
+
+pat:e5.Patient.Age.04401_male.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04401_male.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04401_male.DatasetDesc .
+
+pat:e5.Patient.Age.04401_male.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04401_male rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "male"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04401"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04401"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender male"^^xsd:string .
+
+pat:e5.Patient.Age.04401_male.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04401_male.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset .
+								
+pat:e5.Patient.Age.04401_male.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "8"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04401_male.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04401_male.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset .
+								 
+pat:e5.Patient.Age.04401_male.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "26.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04401_male.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04401_male.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset .
+								 
+pat:e5.Patient.Age.04401_male.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "45.0"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04401_male.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04401_male.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset .
+								 
+pat:e5.Patient.Age.04401_male.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "47.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04401_male.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04401_male.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset .
+								  
+pat:e5.Patient.Age.04401_male.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "48"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04401_male.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04401_male.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset .
+										 
+pat:e5.Patient.Age.04401_male.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-5.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04401_male.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04401_male.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset .
+										 
+pat:e5.Patient.Age.04401_male.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "78.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04401_male.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04401_male.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04401_male.Dataset .
+								  
+pat:e5.Patient.Age.04401_male.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "21.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04401_female rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04401_female.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04401_female.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04401_female.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04401_female.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04401_female.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04401_female.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04401_female.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04401_female.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04401_female.UpperFence .
+
+pat:e5.Patient.Age.04401_female.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04401_female.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "12"^^xsd:integer .
+
+pat:e5.Patient.Age.04401_female.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04401_female.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04401_female.DatasetDesc .
+
+pat:e5.Patient.Age.04401_female.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04401_female rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "female"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04401"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04401"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender female"^^xsd:string .
+
+pat:e5.Patient.Age.04401_female.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04401_female.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset .
+								
+pat:e5.Patient.Age.04401_female.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "6"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04401_female.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04401_female.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset .
+								 
+pat:e5.Patient.Age.04401_female.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "9.5"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04401_female.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04401_female.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset .
+								 
+pat:e5.Patient.Age.04401_female.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "15.5"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04401_female.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04401_female.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset .
+								 
+pat:e5.Patient.Age.04401_female.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "40.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04401_female.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04401_female.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset .
+								  
+pat:e5.Patient.Age.04401_female.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "59"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04401_female.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04401_female.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset .
+										 
+pat:e5.Patient.Age.04401_female.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-36.25"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04401_female.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04401_female.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset .
+										 
+pat:e5.Patient.Age.04401_female.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "85.75"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04401_female.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04401_female.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04401_female.Dataset .
+								  
+pat:e5.Patient.Age.04401_female.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "30.5"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04473_male rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04473_male.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04473_male.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04473_male.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04473_male.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04473_male.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04473_male.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04473_male.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04473_male.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04473_male.UpperFence .
+
+pat:e5.Patient.Age.04473_male.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04473_male.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "12"^^xsd:integer .
+
+pat:e5.Patient.Age.04473_male.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04473_male.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04473_male.DatasetDesc .
+
+pat:e5.Patient.Age.04473_male.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04473_male rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "male"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04473"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04473"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender male"^^xsd:string .
+
+pat:e5.Patient.Age.04473_male.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04473_male.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset .
+								
+pat:e5.Patient.Age.04473_male.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "10"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04473_male.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04473_male.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset .
+								 
+pat:e5.Patient.Age.04473_male.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "18.5"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04473_male.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04473_male.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset .
+								 
+pat:e5.Patient.Age.04473_male.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "33.0"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04473_male.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04473_male.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset .
+								 
+pat:e5.Patient.Age.04473_male.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "45.5"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04473_male.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04473_male.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset .
+								  
+pat:e5.Patient.Age.04473_male.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "81"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04473_male.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04473_male.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset .
+										 
+pat:e5.Patient.Age.04473_male.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-22.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04473_male.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04473_male.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset .
+										 
+pat:e5.Patient.Age.04473_male.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "86.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04473_male.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04473_male.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04473_male.Dataset .
+								  
+pat:e5.Patient.Age.04473_male.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "27.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04473_female rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04473_female.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04473_female.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04473_female.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04473_female.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04473_female.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04473_female.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04473_female.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04473_female.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04473_female.UpperFence .
+
+pat:e5.Patient.Age.04473_female.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04473_female.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "8"^^xsd:integer .
+
+pat:e5.Patient.Age.04473_female.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04473_female.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04473_female.DatasetDesc .
+
+pat:e5.Patient.Age.04473_female.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04473_female rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "female"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04473"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04473"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender female"^^xsd:string .
+
+pat:e5.Patient.Age.04473_female.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04473_female.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset .
+								
+pat:e5.Patient.Age.04473_female.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "5"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04473_female.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04473_female.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset .
+								 
+pat:e5.Patient.Age.04473_female.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "8.5"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04473_female.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04473_female.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset .
+								 
+pat:e5.Patient.Age.04473_female.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "10.5"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04473_female.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04473_female.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset .
+								 
+pat:e5.Patient.Age.04473_female.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "43.5"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04473_female.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04473_female.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset .
+								  
+pat:e5.Patient.Age.04473_female.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "84"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04473_female.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04473_female.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset .
+										 
+pat:e5.Patient.Age.04473_female.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-44.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04473_female.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04473_female.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset .
+										 
+pat:e5.Patient.Age.04473_female.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "96.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04473_female.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04473_female.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04473_female.Dataset .
+								  
+pat:e5.Patient.Age.04473_female.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "35.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04402_male rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04402_male.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04402_male.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04402_male.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04402_male.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04402_male.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04402_male.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04402_male.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04402_male.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04402_male.UpperFence .
+
+pat:e5.Patient.Age.04402_male.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04402_male.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "4"^^xsd:integer .
+
+pat:e5.Patient.Age.04402_male.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04402_male.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04402_male.DatasetDesc .
+
+pat:e5.Patient.Age.04402_male.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04402_male rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "male"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04402"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04402"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender male"^^xsd:string .
+
+pat:e5.Patient.Age.04402_male.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04402_male.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset .
+								
+pat:e5.Patient.Age.04402_male.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "5"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04402_male.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04402_male.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset .
+								 
+pat:e5.Patient.Age.04402_male.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "23.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04402_male.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04402_male.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset .
+								 
+pat:e5.Patient.Age.04402_male.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "44.5"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04402_male.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04402_male.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset .
+								 
+pat:e5.Patient.Age.04402_male.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "63.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04402_male.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04402_male.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset .
+								  
+pat:e5.Patient.Age.04402_male.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "78"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04402_male.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04402_male.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset .
+										 
+pat:e5.Patient.Age.04402_male.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-37.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04402_male.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04402_male.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset .
+										 
+pat:e5.Patient.Age.04402_male.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "123.0"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04402_male.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04402_male.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04402_male.Dataset .
+								  
+pat:e5.Patient.Age.04402_male.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "40.0"^^xsd:integer ;
+									 qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04402_female rdf:type efive:QuantitativeE5Summary ;
+							  efive:hasSummaryDescription pat:e5.Patient.Age.04402_female.SummaryDesc ;
+							  stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset ;
+							  efive:hasMin pat:e5.Patient.Age.04402_female.P0 ;
+							  efive:hasQ1 pat:e5.Patient.Age.04402_female.P25 ;
+							  efive:hasMedian pat:e5.Patient.Age.04402_female.P50 ;
+							  efive:hasQ3 pat:e5.Patient.Age.04402_female.P75 ;
+							  efive:hasMax pat:e5.Patient.Age.04402_female.P100 ;
+							  efive:hasIQR pat:e5.Patient.Age.04402_female.IQR ;
+							  efive:hasLowerFence pat:e5.Patient.Age.04402_female.LowerFence ;
+							  efive:hasUpperFence pat:e5.Patient.Age.04402_female.UpperFence .
+
+pat:e5.Patient.Age.04402_female.SummaryDesc rdf:type efive:SummaryDescription ;
+										  efive:aggregateVariable pat:e5.Patient.Age.04402_female.SummaryDesc.AggVar ;
+										  efive:dateOfSummary "2025-07-25"^^xsd:date ;
+										  efive:sizeOfDataset "5"^^xsd:integer .
+
+pat:e5.Patient.Age.04402_female.SummaryDesc.AggVar rdf:type efive:RatioAggregateVariable ;
+												 efive:hasVariableName "pat:hasAge"^^xsd:string ;
+												 efive:hasScale efive:RatioScale .
+
+pat:e5.Patient.Age.04402_female.Dataset rdf:type stad:Dataset ;
+									  stad:hasDatasetDescription pat:e5.Patient.Age.04402_female.DatasetDesc .
+
+pat:e5.Patient.Age.04402_female.DatasetDesc rdf:type stad:DatasetDescription ;
+										  efive:datasetRepresentation '''pat:e5.Patient.04402_female rdf:type owl:Class ;
+						  owl:equivalentClass [ owl:intersectionOf ( pat:Patient
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasGender ;
+																	   owl:hasValue "female"
+																	 ]
+																	 [ rdf:type owl:Restriction ;
+																	   owl:onProperty pat:hasAddress ;
+																	   owl:someValuesFrom [ rdf:type owl:Restriction ;
+																							owl:onProperty pat:hasZIP ;
+																							owl:hasValue "04402"
+																						  ]
+																	 ]
+																   )
+											  ] .'''^^xsd:string ;
+										  efive:aggregateClass "pat:Patient"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04402"^^xsd:string ;
+										  efive:aggFilterOnDataProp "pat:hasGender female"^^xsd:string .
+
+pat:e5.Patient.Age.04402_female.P0 rdf:type efive:P0 ;
+								 rdf:type stad:QuantitativeDatapoint ;
+								 stad:hasQuantitativeValue pat:e5.Patient.Age.04402_female.P0.QV ;
+								 stad:hasQualityKind efive:AgeQK ;
+								 stad:hasTransformationKind efive:MinimumCalculation ;
+								 stad:generatedBy efive:MinimumExecution ;
+								 stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset .
+								
+pat:e5.Patient.Age.04402_female.P0.QV rdf:type stad:QuantitativeValue ;
+									qudt:numericValue "8"^^xsd:integer ;
+									qudt:unit unit:YR .
+								   
+pat:e5.Patient.Age.04402_female.P25 rdf:type efive:P25 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04402_female.P25.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset .
+								 
+pat:e5.Patient.Age.04402_female.P25.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "10"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04402_female.P50 rdf:type efive:P50 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04402_female.P50.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset .
+								 
+pat:e5.Patient.Age.04402_female.P50.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "12"^^xsd:decimal ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04402_female.P75 rdf:type efive:P75 ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04402_female.P75.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:PercentileCalculation ;
+								  stad:generatedBy efive:PercentileExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset .
+								 
+pat:e5.Patient.Age.04402_female.P75.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "41"^^xsd:integer ;
+									 qudt:unit unit:YR .
+									
+pat:e5.Patient.Age.04402_female.P100 rdf:type efive:P100 ;
+								   rdf:type stad:QuantitativeDatapoint ;
+								   stad:hasQuantitativeValue pat:e5.Patient.Age.04402_female.P100.QV ;
+								   stad:hasQualityKind efive:AgeQK ;
+								   stad:hasTransformationKind efive:MaximumCalculation ;
+								   stad:generatedBy efive:MaximumExecution ;
+								   stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset .
+								  
+pat:e5.Patient.Age.04402_female.P100.QV rdf:type stad:QuantitativeValue ;
+									  qudt:numericValue "82"^^xsd:integer ;
+									  qudt:unit unit:YR .
+
+pat:e5.Patient.Age.04402_female.LowerFence rdf:type efive:LowerFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04402_female.LowerFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:LowerInnerFenceCalculation ;
+										 stad:generatedBy efive:LowerInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset .
+										 
+pat:e5.Patient.Age.04402_female.LowerFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "-36.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04402_female.UpperFence rdf:type efive:UpperFence ;
+										 rdf:type stad:QuantitativeDatapoint ;
+										 stad:hasQuantitativeValue pat:e5.Patient.Age.04402_female.UpperFence.QV ;
+										 stad:hasQualityKind efive:AgeQK ;
+										 stad:hasTransformationKind efive:UpperInnerFenceCalculation ;
+										 stad:generatedBy efive:UpperInnerFenceExecution ;
+										 stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset .
+										 
+pat:e5.Patient.Age.04402_female.UpperFence.QV rdf:type stad:QuantitativeValue ;
+											qudt:numericValue "87.5"^^xsd:decimal ;
+											qudt:unit unit:YR .
+											
+pat:e5.Patient.Age.04402_female.IQR rdf:type efive:IQR ;
+								  rdf:type stad:QuantitativeDatapoint ;
+								  stad:hasQuantitativeValue pat:e5.Patient.Age.04402_female.IQR.QV ;
+								  stad:hasQualityKind efive:AgeQK ;
+								  stad:hasTransformationKind efive:IQRCalculation ;
+								  stad:generatedBy efive:IQRExecution ;
+								  stad:hasBaseDataset pat:e5.Patient.Age.04402_female.Dataset .
+								  
+pat:e5.Patient.Age.04402_female.IQR.QV rdf:type stad:QuantitativeValue ;
+									 qudt:numericValue "31"^^xsd:integer ;
+									 qudt:unit unit:YR .

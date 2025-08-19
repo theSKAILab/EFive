@@ -1,0 +1,195 @@
+# Query to find all statistical summaries and include their
+#     aggregated variable and measurement scale,
+#     base class, and
+#     any filters that subdivide the class.
+
+PREFIX stad: <http://purl.org/spatialai/stad/v2/core/>
+PREFIX efive: <http://www.semanticweb.org/efive/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT * WHERE {
+    ?s rdf:type efive:StatisticalSummary ;
+       efive:hasSummaryDescription/efive:aggregateVariable/efive:hasVariableName ?sumvar ;
+       efive:summaryScale ?scale ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggregateClass ?class .
+    OPTIONAL { ?s stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggregateFilter ?filter }
+}
+
+
+
+
+# Query to find all statistical summaries that
+#     filter on " male",
+#     have a dataset size (also used for ordering the results), and
+#     have an IQR value.
+
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX stad: <http://purl.org/spatialai/stad/v2/core/>
+PREFIX efive: <http://www.semanticweb.org/efive/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT * WHERE {
+    ?s rdf:type efive:StatisticalSummary ;
+       efive:hasSummaryDescription/efive:sizeOfDataset ?n ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggFilterOnDataProp ?filter ;
+       efive:hasIQR/stad:hasQuantitativeValue/qudt:numericValue ?iqr .
+    FILTER regex(?filter, " male")
+} ORDER BY ?n
+
+
+
+
+# Query to find all statistical summaries that
+#     have a dataset size and a qualitative mode statistic
+#     along with the base class and any filters.
+
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX stad: <http://purl.org/spatialai/stad/v2/core/>
+PREFIX efive: <http://www.semanticweb.org/efive/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT * WHERE {
+    ?s rdf:type efive:StatisticalSummary ;
+       efive:hasSummaryDescription/efive:sizeOfDataset ?n ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggregateClass ?class ;
+       efive:hasMode/stad:hasQualitativeValue/qudt:value ?mode .
+    OPTIONAL { ?s stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggregateFilter ?filter }
+}
+
+
+
+
+# Query to find all quantitative statistical summaries and their dataset representations (OWL2-style).
+
+PREFIX stad: <http://purl.org/spatialai/stad/v2/core/>
+PREFIX efive: <http://www.semanticweb.org/efive/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT * WHERE {
+    ?s rdf:type efive:QuantitativeE5Summary ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:datasetRepresentation ?rep .
+}
+
+
+
+
+# Query to find all statistical summaries 
+#     that summarize qualitative data and
+#     return the associated statistics with algorithm, implementation, and execution info.
+
+PREFIX stad-mls: <http://purl.org/spatialai/stad/v2/mls/>
+PREFIX stad: <http://purl.org/spatialai/stad/v2/core/>
+PREFIX efive: <http://www.semanticweb.org/efive/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT * WHERE {
+    ?s rdf:type efive:StatisticalSummary ;
+       efive:hasStatistic ?stat .
+    ?stat rdf:type stad:QualitativeDatapoint ;
+          stad:hasTransformationKind ?transform .
+    ?implement stad-mls:implements ?transform .
+    ?realize stad-mls:realizes ?transform .
+}
+
+
+
+
+# Query to find "typical" values (between Q1 and Q3)
+#    Returns patients,
+#            Q1 of age (for a given dataset),
+#			 each patient's age,
+#			 Q3 (for the same dataset),
+#			 the size of the dataset, and
+#			 the associated statistical summary.
+
+PREFIX efive: <http://www.semanticweb.org/efive/>
+PREFIX pat: <http://www.semanticweb.org/pat/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX stad: <http://purl.org/spatialai/stad/v2/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?p ?q1 ?age ?q3 ?n ?s WHERE {
+    ?s rdf:type efive:QuantitativeE5Summary ;
+       efive:hasSummaryDescription/efive:sizeOfDataset ?n ;
+       efive:hasQ1/stad:hasQuantitativeValue/qudt:numericValue ?q1 ;
+       efive:hasQ3/stad:hasQuantitativeValue/qudt:numericValue ?q3 ;
+       efive:hasSummaryDescription/efive:aggregateVariable/efive:hasVariableName "pat:hasAge" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggregateClass "pat:Patient" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04401" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggFilterOnDataProp "pat:hasGender male" .
+    ?p rdf:type pat:Patient ;
+       pat:hasAddress/pat:hasZIP "04401" ;
+       pat:hasGender "male" ;
+       pat:hasAge ?age .
+    FILTER (xsd:decimal(?age) >= xsd:decimal(?q1) && xsd:decimal(?age) <= xsd:decimal(?q3))
+}
+
+
+
+
+# Query to find "atypical" values (not between Q1 and Q3)
+#    Returns patients,
+#            Q1 of age (for a given dataset),
+#			 each patient's age,
+#			 Q3 (for the same dataset),
+#			 the size of the dataset, and
+#			 the associated statistical summary.
+
+PREFIX efive: <http://www.semanticweb.org/efive/>
+PREFIX pat: <http://www.semanticweb.org/pat/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX stad: <http://purl.org/spatialai/stad/v2/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?p ?q1 ?age ?q3 ?n ?s WHERE {
+    ?s rdf:type efive:QuantitativeE5Summary ;
+       efive:hasSummaryDescription/efive:sizeOfDataset ?n ;
+       efive:hasQ1/stad:hasQuantitativeValue/qudt:numericValue ?q1 ;
+       efive:hasQ3/stad:hasQuantitativeValue/qudt:numericValue ?q3 ;
+       efive:hasSummaryDescription/efive:aggregateVariable/efive:hasVariableName "pat:hasAge" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggregateClass "pat:Patient" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04401" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggFilterOnDataProp "pat:hasGender male" .
+    ?p rdf:type pat:Patient ;
+       pat:hasAddress/pat:hasZIP "04401" ;
+       pat:hasGender "male" ;
+       pat:hasAge ?age .
+    FILTER (!(xsd:decimal(?age) >= xsd:decimal(?q1) && xsd:decimal(?age) <= xsd:decimal(?q3)))
+}
+
+
+
+
+# Query to find "outlier" values (not between the lower fence and the upper fence)
+#     If there are any outliers (which do not exist in the current dataset), this query
+#         returns patients,
+#                 lower fence for age (for a given dataset),
+#			      each patient's age,
+#			      upper fence for (for the same dataset),
+#			      the size of the dataset, and
+#			      the associated statistical summary.
+#     Commenting out the FILTER line allows all of the data to appear to show the query is working (there are no outliers)
+
+PREFIX efive: <http://www.semanticweb.org/efive/>
+PREFIX pat: <http://www.semanticweb.org/pat/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX stad: <http://purl.org/spatialai/stad/v2/core/>
+
+SELECT ?p ?lower_fence ?age ?upper_fence ?n ?s WHERE {
+    ?s rdf:type efive:QuantitativeE5Summary ;
+       efive:hasSummaryDescription/efive:sizeOfDataset ?n ;
+       efive:hasLowerFence/stad:hasQuantitativeValue/qudt:numericValue ?lower_fence ;
+       efive:hasUpperFence/stad:hasQuantitativeValue/qudt:numericValue ?upper_fence ;
+       efive:hasSummaryDescription/efive:aggregateVariable/efive:hasVariableName "pat:hasAge" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggregateClass "pat:Patient" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggFilterOnDataProp "pat:hasAddress/pat:hasZIP 04401" ;
+       stad:hasBaseDataset/stad:hasDatasetDescription/efive:aggFilterOnDataProp "pat:hasGender male" .
+    ?p rdf:type pat:Patient ;
+       pat:hasAddress/pat:hasZIP "04401" ;
+       pat:hasGender "male" ;
+       pat:hasAge ?age .
+    FILTER(?age < ?lower_fence || ?age > ?upper_fence)
+}

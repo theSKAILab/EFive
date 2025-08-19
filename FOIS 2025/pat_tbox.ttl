@@ -1,0 +1,183 @@
+@prefix :      <http://www.semanticweb.org/pat/> .
+@prefix efive: <http://www.semanticweb.org/efive/> .
+@prefix obo:   <http://purl.obolibrary.org/obo/> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix pat:   <http://www.semanticweb.org/pat/> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix stad:  <http://purl.org/spatialai/stad/v2/core/> .
+@prefix xml:   <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@base          <http://www.semanticweb.org/pat/> .
+
+<http://www.semanticweb.org/pat> rdf:type owl:Ontology ;
+								 rdfs:comment "Patient ontology - Research, FOIS 2025" .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/pat/hasAddress
+pat:hasAddress rdf:type owl:ObjectProperty ;
+               rdfs:domain pat:Patient ;
+               rdfs:range pat:Address ;
+			   rdfs:label "hasAddress"^^xsd:string ;
+			   rdfs:comment "Relates a :Patient to their :Address"^^xsd:string .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/pat/hasCity
+pat:hasAge rdf:type owl:DatatypeProperty ;
+           rdfs:domain pat:Patient ;
+           rdfs:range xsd:integer ;
+		   rdfs:label "hasAge"^^xsd:string ;
+		   rdfs:comment "Relates a :Patient to their integer age"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasBodyTemp
+pat:hasBodyTemp rdf:type owl:DatatypeProperty ;
+                rdfs:domain pat:Patient ;
+                rdfs:range xsd:decimal ;
+		        rdfs:label "hasBodyTemp"^^xsd:string ;
+		        rdfs:comment "Relates a :Patient to their decimal body temperature"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasEyeColor
+pat:hasEyeColor rdf:type owl:DatatypeProperty ;
+                rdfs:domain pat:Patient ;
+                rdfs:range xsd:string ;
+		        rdfs:label "hasEyeColor"^^xsd:string ;
+		        rdfs:comment "Relates a :Patient to their eye color (as a string)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasGender
+pat:hasGender rdf:type owl:DatatypeProperty ;
+              rdfs:domain pat:Patient ;
+              rdfs:range xsd:string ;
+		      rdfs:label "hasGender"^^xsd:string ;
+		      rdfs:comment "Relates a :Patient to their gender (as a string)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasEducation
+pat:hasEducation rdf:type owl:DatatypeProperty ;
+                 rdfs:domain pat:PatientAdult ;
+                 rdfs:range xsd:string ;
+		         rdfs:label "hasEducation"^^xsd:string ;
+		         rdfs:comment "Relates a :Patient to their highest educational attainment (as a string)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasHeight
+pat:hasHeight rdf:type owl:DatatypeProperty ;
+              rdfs:domain pat:Patient ;
+              rdfs:range xsd:decimal ;
+		      rdfs:label "hasHeight"^^xsd:string ;
+		      rdfs:comment "Relates a :Patient to their decimal height (assumes feet)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasWeight
+pat:hasWeight rdf:type owl:DatatypeProperty ;
+                rdfs:domain pat:Patient ;
+                rdfs:range xsd:decimal ;
+		        rdfs:label "hasWeight"^^xsd:string ;
+		        rdfs:comment "Relates a :Patient to their decimal weight (assumes pounds)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasStreetNumber
+pat:hasStreetNumber rdf:type owl:DatatypeProperty ;
+                    rdfs:domain pat:Address ;
+                    rdfs:range xsd:string ;
+		            rdfs:label "hasStreetNumber"^^xsd:string ;
+		            rdfs:comment "Relates an :Address to its street number (as a string)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasStreetName
+pat:hasStreetName rdf:type owl:DatatypeProperty ;
+                  rdfs:domain pat:Address ;
+                  rdfs:range xsd:string ;
+		          rdfs:label "hasStreetName"^^xsd:string ;
+		          rdfs:comment "Relates an :Address to its street name (as a string)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasPOBox
+pat:hasPOBox rdf:type owl:DatatypeProperty ;
+             rdfs:domain pat:Address ;
+             rdfs:range xsd:string ;
+		     rdfs:label "hasPOBox"^^xsd:string ;
+		     rdfs:comment "Relates an :Address to its post office box number (as a string)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasCity
+pat:hasCity rdf:type owl:DatatypeProperty ;
+            rdfs:domain pat:Address ;
+            rdfs:range xsd:string ;
+		    rdfs:label "hasCity"^^xsd:string ;
+		    rdfs:comment "Relates an :Address to its city (as a string)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasState
+pat:hasState rdf:type owl:DatatypeProperty ;
+             rdfs:domain pat:Address ;
+             rdfs:range xsd:string ;
+		     rdfs:label "hasState"^^xsd:string ;
+		     rdfs:comment "Relates an :Address to its state (as a string)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/hasZIP
+pat:hasZIP rdf:type owl:DatatypeProperty ;
+           rdfs:domain pat:Address ;
+           rdfs:range xsd:string ;
+		   rdfs:label "hasZIP"^^xsd:string ;
+		   rdfs:comment "Relates an :Address to its zip code (as a string)"^^xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/pat/Patient
+pat:Patient rdf:type owl:Class ;
+		   rdfs:label "Patient"^^xsd:string ;
+		   rdfs:comment "The primary patient class"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/PatientAdult
+pat:PatientAdult rdf:type owl:Class ;
+				 rdfs:subClassOf pat:Patient ;
+		         rdfs:label "PatientAdult"^^xsd:string ;
+		         rdfs:comment "A class for adult patients (typically 18+ years old)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/PatientGeriatric
+pat:PatientGeriatric rdf:type owl:Class ;
+					 rdfs:subClassOf pat:PatientAdult ;
+		             rdfs:label "PatientGeriatric"^^xsd:string ;
+		             rdfs:comment "A class for older adult patients (typically 65+ years old)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/PatientPediatric
+pat:PatientPediatric rdf:type owl:Class ;
+					 rdfs:subClassOf pat:Patient ;
+		             rdfs:label "PatientPediatric"^^xsd:string ;
+		             rdfs:comment "A class for child patients (typically 0-17 years old)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/pat/Address
+pat:Address rdf:type owl:Class ;
+		    rdfs:label "Address"^^xsd:string ;
+		    rdfs:comment "A class for representing addresses"^^xsd:string .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( pat:PatientAdult
+                pat:PatientPediatric
+				pat:Address
+              )
+] .

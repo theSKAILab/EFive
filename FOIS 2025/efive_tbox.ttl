@@ -1,0 +1,809 @@
+@prefix :         <http://www.semanticweb.org/efive/> .
+@prefix efive:    <http://www.semanticweb.org/efive/> .
+@prefix obo:      <http://purl.obolibrary.org/obo/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix qudt:     <http://qudt.org/schema/qudt/> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix stad:     <http://purl.org/spatialai/stad/v2/core/> .
+@prefix stad-mls: <http://purl.org/spatialai/stad/v2/mls/> .
+@prefix xml:      <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@base             <http://www.semanticweb.org/efive/> .
+
+<http://www.semanticweb.org/efive> rdf:type owl:Ontology ;
+								   rdfs:comment "Extended Five-Number Summary ODP - Research, FOIS 2025"^^xsd:string .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://www.semanticweb.org/efive/aggregateFilter
+efive:aggregateFilter rdf:type owl:AnnotationProperty ;
+					  rdfs:domain stad:DatasetDescription ;
+					  rdfs:range xsd:string ;
+					  rdfs:label "aggregateFilter"^^xsd:string ;
+					  rdfs:comment "A superclass for aggFilterOnDataProp and aggFilterOnObjectProp"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/aggFilterOnDataProp
+efive:aggFilterOnDataProp rdf:type owl:AnnotationProperty ;
+                          rdfs:subPropertyOf efive:aggregateFilter ;
+					      rdfs:domain stad:DatasetDescription ;
+					      rdfs:range xsd:string ;
+						  rdfs:label "aggFilterOnDataProp"^^xsd:string ;
+						  rdfs:comment "Relates a stad:DatasetDescription to a string description of a datatype property filter"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/aggFilterOnObjectProp
+efive:aggFilterOnObjectProp rdf:type owl:AnnotationProperty ;
+                            rdfs:subPropertyOf efive:aggregateFilter ;
+					        rdfs:domain stad:DatasetDescription ;
+					        rdfs:range xsd:string ;
+							rdfs:label "aggFilterOnObjectProp"^^xsd:string ;
+							rdfs:comment "Relates a stad:DatasetDescription to a string description of an object property"^^xsd:string .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/efive/hasStatistic
+efive:hasStatistic rdf:type owl:ObjectProperty ;
+				   rdfs:domain efive:StatisticalSummary ;
+				   rdfs:range stad:Datapoint ;
+				   rdfs:label "hasStatistic"^^xsd:string ;
+				   rdfs:comment "Superclass for all EFive object properties relating summaries to datapoints"^^xsd:string .
+
+
+_:hasStatisticHasBaseDataset rdf:type owl:ObjectProperty ;
+							 owl:PropertyChainAxiom ( efive:hasStatistic stad:hasBaseDataset ) ;
+							 owl:subPropertyOf stad:hasBaseDataset .
+
+
+###  http://www.semanticweb.org/efive/hasMode
+efive:hasMode rdf:type owl:ObjectProperty ;
+		      rdfs:subPropertyOf efive:hasStatistic ;
+              rdfs:domain efive:StatisticalSummary ;
+		      rdfs:range efive:Mode ;
+			  rdfs:label "hasMode"^^xsd:string ;
+			  rdfs:comment "Object property for relating modes to summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasPercentile
+efive:hasPercentile rdf:type owl:ObjectProperty ;
+					rdfs:subPropertyOf efive:hasStatistic ;
+				    rdfs:domain efive:OrderedE5Summary ;
+				    rdfs:range efive:Percentile ;
+					rdfs:label "hasPercentile"^^xsd:string ;
+			        rdfs:comment "Object property for relating percentiles to ordered summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasMin
+efive:hasMin rdf:type owl:ObjectProperty ;
+		     rdfs:subPropertyOf efive:hasPercentile ;
+             rdfs:domain efive:OrderedE5Summary ;
+		     rdfs:range efive:Minimum ;
+			 rdfs:label "hasMin"^^xsd:string ;
+			 rdfs:comment "Object property for relating minima to ordered summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasQ1
+efive:hasQ1 rdf:type owl:ObjectProperty ;
+		    rdfs:subPropertyOf efive:hasPercentile ;
+            rdfs:domain efive:OrderedE5Summary ;
+		    rdfs:range efive:Q1 ;
+			rdfs:label "hasQ1"^^xsd:string ;
+			rdfs:comment "Object property for relating first quartiles to ordered summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasMedian
+efive:hasMedian rdf:type owl:ObjectProperty ;
+		        rdfs:subPropertyOf efive:hasPercentile ;
+                rdfs:domain efive:OrderedE5Summary ;
+			    rdfs:range efive:Median ;
+				rdfs:label "hasMedian"^^xsd:string ;
+			    rdfs:comment "Object property for relating medians to ordered summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasQ3
+efive:hasQ3 rdf:type owl:ObjectProperty ;
+		    rdfs:subPropertyOf efive:hasPercentile ;
+            rdfs:domain efive:OrderedE5Summary ;
+		    rdfs:range efive:Q3 ;
+			rdfs:label "hasQ3"^^xsd:string ;
+			rdfs:comment "Object property for third quartiles to ordered summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasMax
+efive:hasMax rdf:type owl:ObjectProperty ;
+		     rdfs:subPropertyOf efive:hasPercentile ;
+             rdfs:domain efive:OrderedE5Summary ;
+		     rdfs:range efive:Maximum ;
+			 rdfs:label "hasMax"^^xsd:string ;
+			 rdfs:comment "Object property for relating maxima to ordered summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasVariationDatapoint
+efive:hasVariationDatapoint rdf:type owl:ObjectProperty ;
+							rdfs:subPropertyOf efive:hasStatistic ;
+							rdfs:domain efive:QuantitativeE5Summary ;
+							rdfs:range efive:VariationDatapoint ;
+							rdfs:label "hasVariationDatapoint"^^xsd:string ;
+			                rdfs:comment "Object property for relating measures of variation to quantitative summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasIQR
+efive:hasIQR rdf:type owl:ObjectProperty ;
+		     rdfs:subPropertyOf efive:hasVariationDatapoint ;
+             rdfs:domain efive:QuantitativeE5Summary ;
+		     rdfs:range efive:IQR ;
+			 rdfs:label "hasIQR"^^xsd:string ;
+			 rdfs:comment "Object property for relating IQRs to quantitative summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasLowerFence
+efive:hasLowerFence rdf:type owl:ObjectProperty ;
+				    rdfs:subPropertyOf efive:hasVariationDatapoint ;
+                    rdfs:domain efive:QuantitativeE5Summary ;
+				    rdfs:range efive:LowerFence ;
+					rdfs:label "hasLowerFence"^^xsd:string ;
+			        rdfs:comment "Object property for relating lower fences to quantitative summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasUpperFence
+efive:hasUpperFence rdf:type owl:ObjectProperty ;
+				    rdfs:subPropertyOf efive:hasVariationDatapoint ;
+                    rdfs:domain efive:QuantitativeE5Summary ;
+				    rdfs:range efive:UpperFence ;
+					rdfs:label "hasUpperFence"^^xsd:string ;
+			        rdfs:comment "Object property for relating upper fences to quantitative summaries"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasSummaryDescription
+efive:hasSummaryDescription rdf:type owl:ObjectProperty ;
+				            rdfs:domain efive:StatisticalSummary ;
+				            rdfs:range efive:SummaryDescription ;
+				            rdfs:label "hasSummaryDescription"^^xsd:string ;
+				            rdfs:comment "Relates a statistical summary to its description"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/aggregateVariable
+efive:aggregateVariable rdf:type owl:ObjectProperty ;
+					    rdfs:domain efive:SummaryDescription ;
+					    rdfs:range efive:AggregateVariable ;
+						rdfs:label "aggregateVariable"^^xsd:string ;
+						rdfs:comment "Relates an efive:SummaryDescription to a representation of the variable (attribute) of interest"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasAggVar
+efive:hasAggVar rdf:type owl:ObjectProperty ;
+                owl:PropertyChainAxiom ( efive:hasSummaryDescription efive:aggregateVariable ) ;
+                rdfs:domain efive:StatisticalSummary ;
+				rdfs:range efive:AggregateVariable ;
+				rdfs:label "hasAggVar"^^xsd:string ;
+				rdfs:comment "Relates an efive:StatisticalSummary to a representation of the variable (attribute) of interest; used to restrict the type of variable that can be used based on the type of summary"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/hasScale
+efive:hasScale rdf:type owl:ObjectProperty ;
+               rdfs:domain efive:AggregateVariable ;
+               rdfs:range efive:MeasurementScale ;
+               rdfs:comment "Relates an :AggregateVariable to its :MeasurementScale"^^xsd:string ;
+               rdfs:label "hasScale"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/summaryScale
+efive:summaryScale rdf:type owl:ObjectProperty ;
+                   owl:propertyChainAxiom ( efive:hasSummaryDescription
+                                            efive:aggregateVariable
+                                            efive:hasScale
+                                          ) ;
+				   rdfs:domain efive:StatisticalSummary ;
+				   rdfs:range efive:MeasurementScale ;
+                   rdfs:comment "Relates a :StatisticalSummary to the measurement scale of its variable of interest"^^xsd:string ;
+                   rdfs:label "summaryScale"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/core/hasBaseDataset
+stad:hasBaseDataset rdf:type owl:ObjectProperty ;
+				    rdfs:label "stad:hasBaseDataset"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/mls/realizes
+stad-mls:realizes rdf:type owl:ObjectProperty ;
+				  rdfs:label "stad-mls:realizes"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/mls/implements
+stad-mls:implements rdf:type owl:ObjectProperty ;
+				    rdfs:label "stad-mls:implements"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/mls/executes
+stad-mls:executes rdf:type owl:ObjectProperty ;
+				  rdfs:label "stad-mls:executes"^^xsd:string .
+
+
+skos:closeMatch
+    a rdf:Property, owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    rdfs:label "has close match"@en ;
+    rdfs:subPropertyOf skos:mappingRelation ;
+    skos:definition "skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of \"compound errors\" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property."@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/efive/n
+efive:n rdf:type owl:DatatypeProperty ;
+        rdfs:domain efive:Percentile ;
+		rdfs:range [ rdf:type rdfs:Datatype ;
+		             owl:onDatatype xsd:nonNegativeInteger ;
+                     owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:nonNegativeInteger ]
+                                            [ xsd:maxInclusive "100"^^xsd:nonNegativeInteger ]
+                                          )
+                   ] ;
+		rdfs:label "n"^^xsd:string ;
+		rdfs:comment "Datatype property a percentile's number (for example, the 50th percentile)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/datasetRepresentation
+efive:datasetRepresentation rdf:type owl:DatatypeProperty ;
+				            rdfs:domain stad:DatasetDescription ;
+				            rdfs:range xsd:string ;
+					        rdfs:label "datasetRepresentation"^^xsd:string ;
+					        rdfs:comment "Relates a stad:DatasetDescription to a string description of the associated dataset (in OWL2 turtle syntax)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/aggregateClass
+efive:aggregateClass rdf:type owl:DatatypeProperty ;
+				     rdfs:domain stad:DatasetDescription ;
+				     rdfs:range xsd:string ;
+					 rdfs:label "aggregateClass"^^xsd:string ;
+					 rdfs:comment "Relates a stad:DatasetDescription to a string description of the class of interest"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/sizeOfDataset
+efive:sizeOfDataset rdf:type owl:DatatypeProperty ;
+                    rdfs:domain efive:SummaryDescription ;
+		            rdfs:range xsd:positiveInteger ;
+					rdfs:label "sizeOfDataset"^^xsd:string ;
+					rdfs:comment "Datatype property for capturing the size of a dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/dateOfE5Summary
+efive:dateOfSummary rdf:type owl:DatatypeProperty ;
+                    rdfs:domain efive:SummaryDescription ;
+		            rdfs:range xsd:date ;
+					rdfs:label "dateOfSummary"^^xsd:string ;
+					rdfs:comment "Datatype property for capturing the date a summary was calculated"^^xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://purl.org/spatialai/stad/v2/core/StatisticalAggregateDatapoint
+stad:StatisticalAggregateDatapoint rdf:type owl:Class ;
+								   rdfs:subClassOf [ rdf:type owl:Restriction ;
+													 owl:onProperty stad:hasBaseDataset ;
+													 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+													 owl:onClass stad:Dataset
+												   ] ;
+								   rdfs:label "stad:StatisticalAggregateDatapoint"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/core/Datapoint
+stad:Datapoint rdf:type owl:Class ;
+			   rdfs:label "stad:Datapoint"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/E5Summary
+efive:StatisticalSummary rdf:type owl:Class ;
+						 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                           owl:onProperty stad:hasBaseDataset ;
+                                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                           owl:onClass stad:Dataset
+                                         ] ;
+						 rdfs:label "StatisticalSummary"^^xsd:string ;
+						 rdfs:comment "Superclass for all summaries within EFive (suitable for nominal, ordinal, interval, or ratio scale data)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/OrderedE5Summary
+efive:OrderedE5Summary rdf:type owl:Class ;
+                       rdfs:subClassOf efive:StatisticalSummary ,
+					                   [ rdf:type owl:Restriction ;
+									     owl:onProperty efive:hasAggVar ;
+										 owl:someValuesFrom efive:AggregateOrdinalVariable
+									   ] ;
+				       rdfs:label "OrderedE5Summary"^^xsd:string ;
+				       rdfs:comment "The primary class for five number summaries (suitable for ordinal, interval, or ratio scale data)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/QuantitativeE5Summary
+efive:QuantitativeE5Summary rdf:type owl:Class ;
+                            rdfs:subClassOf efive:OrderedE5Summary ,
+							                [ rdf:type owl:Restriction ;
+									          owl:onProperty efive:hasAggVar ;
+										      owl:someValuesFrom efive:AggregateIntervalVariable
+									        ] ;
+				            rdfs:label "QuantitativeE5Summary"^^xsd:string ;
+				            rdfs:comment "Quantitative class for five number summaries (suitable for interval or ratio scale data)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/Mode
+efive:Mode rdf:type owl:Class ;
+           rdfs:subClassOf stad:StatisticalAggregateDatapoint ;
+		   rdfs:label "Mode"^^xsd:string ;
+		   rdfs:comment "Mode represents the value(s) that occur most frequently in a dataset. If all values occur with the same frequency, there is no mode."^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/Percentile
+efive:Percentile rdf:type owl:Class ;
+                 rdfs:subClassOf stad:StatisticalAggregateDatapoint ;
+				 owl:equivalentClass [ rdf:type owl:Restriction ;
+				                       owl:onProperty efive:n ;
+									   owl:cardinality 1
+									 ] ;
+		         rdfs:label "Percentile"^^xsd:string ;
+				 rdfs:comment "Superclass for all percentiles"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/Minimum
+efive:Minimum rdf:type owl:Class ;
+			  rdfs:subClassOf efive:Percentile ;
+			  owl:equivalentClass [ owl:intersectionOf ( :Percentile
+														 [ rdf:type owl:Restriction ;
+														   owl:onProperty efive:n ;
+														   owl:hasValue "0"^^xsd:nonNegativeInteger
+														 ]
+													   )
+								  ] ;
+			  rdfs:label "Minimum"^^xsd:string ;
+			  rdfs:comment "A minimum value from a dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/Q1
+efive:Q1 rdf:type owl:Class ;
+		 rdfs:subClassOf efive:Percentile ;
+		 owl:equivalentClass [ owl:intersectionOf ( :Percentile
+													[ rdf:type owl:Restriction ;
+													  owl:onProperty efive:n ;
+													  owl:hasValue "25"^^xsd:nonNegativeInteger
+													]
+												  )
+							 ] ;
+		 rdfs:label "Q1"^^xsd:string ;
+		 rdfs:comment "The first quartile value for a dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/Median
+efive:Median rdf:type owl:Class ;
+			 rdfs:subClassOf efive:Percentile ;
+			 owl:equivalentClass [ owl:intersectionOf ( :Percentile
+														[ rdf:type owl:Restriction ;
+														  owl:onProperty efive:n ;
+														  owl:hasValue "50"^^xsd:nonNegativeInteger
+														]
+													  )
+								 ] ;
+			  rdfs:label "Median"^^xsd:string ;
+			  rdfs:comment "A median value from a dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/Q3
+efive:Q3 rdf:type owl:Class ;
+		 rdfs:subClassOf efive:Percentile ;
+		 owl:equivalentClass [ owl:intersectionOf ( :Percentile
+													[ rdf:type owl:Restriction ;
+													  owl:onProperty efive:n ;
+													  owl:hasValue "75"^^xsd:nonNegativeInteger
+													]
+												  )
+							 ] ;
+		 rdfs:label "Q3"^^xsd:string ;
+		 rdfs:comment "The third quartile value for a dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/Maximum
+efive:Maximum rdf:type owl:Class ;
+			  rdfs:subClassOf efive:Percentile ;
+			  owl:equivalentClass [ owl:intersectionOf ( :Percentile
+														 [ rdf:type owl:Restriction ;
+														   owl:onProperty efive:n ;
+														   owl:hasValue "100"^^xsd:nonNegativeInteger
+														 ]
+													   )
+								  ] ;
+			  rdfs:label "Maximum"^^xsd:string ;
+			  rdfs:comment "A maximumm value from a dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/VariationDatapoint
+efive:VariationDatapoint rdf:type owl:Class ;
+						 rdfs:subClassOf stad:StatisticalAggregateDatapoint ;
+						 rdfs:label "VariationDatapoint"^^xsd:string ;
+						 rdfs:comment "A statistical aggregate datapoint associated with variation"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/IQR
+efive:IQR rdf:type owl:Class ;
+          rdfs:subClassOf efive:VariationDatapoint ;
+		  rdfs:label "IQR"^^xsd:string ;
+		  rdfs:comment "Interquartile range (Q3 - Q1)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/LowerFence
+efive:LowerFence rdf:type owl:Class ;
+                 rdfs:subClassOf efive:VariationDatapoint ;
+				 rdfs:label "LowerFence"^^xsd:string ;
+				 rdfs:comment "Values in a dataset less than its lower fence may be classified as outliers. Calculation: Q1 - 1.5 * IQR"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/UpperFence
+efive:UpperFence rdf:type owl:Class ;
+                 rdfs:subClassOf efive:VariationDatapoint ;
+				 rdfs:label "UpperFence"^^xsd:string ;
+				 rdfs:comment "Values in a dataset greater than its upper fence may be classified as outliers. Calculation: Q3 + 1.5 * IQR"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/core/Dataset
+stad:Dataset rdf:type owl:Class ;
+			 rdfs:label "stad:Dataset"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/core/DatasetDescription
+stad:DatasetDescription rdf:type owl:Class ;
+				        rdfs:subClassOf [ rdf:type owl:Restriction ;
+						                  owl:onProperty efive:datasetRepresentation ;
+										  owl:cardinality 1
+										] ,
+										[ rdf:type owl:Restriction ;
+										  owl:onProperty efive:aggregateClass ;
+										  owl:cardinality 1
+										] ;
+				        rdfs:label "stad:DatasetDescription"^^xsd:string ;
+				        rdfs:comment "The extended stad:DatasetDescription class for describing datasets"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/SummaryDescription
+efive:SummaryDescription rdf:type owl:Class ;
+                         owl:equivalentClass [ rdf:type owl:Restriction ;
+						                       owl:onProperty efive:aggregateVariable ;
+											   owl:qualifiedCardinality 1 ;
+											   owl:onClass efive:AggregateVariable
+											 ] ;
+						 rdfs:label "SummaryDescription"^^xsd:string ;
+						 rdfs:comment "A description of a statistical summary"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/AggregateVariable
+efive:AggregateVariable rdf:type owl:Class ;
+				        rdfs:label "AggregateVariable"^^xsd:string ;
+				        rdfs:comment "The variable of interest for a given statistical summary from some specified dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/AggregateNominalVariable
+efive:AggregateNominalVariable rdf:type owl:Class ;
+				               rdfs:subClassOf efive:AggregateVariable ;
+				               rdfs:label "AggregateNominalVariable"^^xsd:string ;
+				               rdfs:comment "The nominal variable of interest for a given statistical summary from some specified dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/AggregateOrdinalVariable
+efive:AggregateOrdinalVariable rdf:type owl:Class ;
+				               rdfs:subClassOf efive:AggregateNominalVariable ;
+				               rdfs:label "AggregateOrdinalVariable"^^xsd:string ;
+				               rdfs:comment "The ordinal variable of interest for a given statistical summary from some specified dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/AggregateIntervalVariable
+efive:AggregateIntervalVariable rdf:type owl:Class ;
+				                rdfs:subClassOf efive:AggregateOrdinalVariable ;
+				                rdfs:label "AggregateIntervalVariable"^^xsd:string ;
+				                rdfs:comment "The interval variable of interest for a given statistical summary from some specified dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/AggregateRatioVariable
+efive:AggregateRatioVariable rdf:type owl:Class ;
+				             rdfs:subClassOf efive:AggregateIntervalVariable ;
+				             rdfs:label "AggregateRatioVariable"^^xsd:string ;
+				             rdfs:comment "The ratio variable of interest for a given statistical summary from some specified dataset"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/MeasurementScale
+efive:MeasurementScale rdf:type owl:Class ;
+				       skos:closeMatch qudt:Scale ;
+				       rdfs:label "MeasurementScale"^^xsd:string ;
+				       rdfs:comment "A class for measurement scale instances - nominal, ordinal, interval, and ratio"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/core/QualityKind
+stad:QualityKind rdf:type owl:Class ;
+                 rdfs:label "stad:QualityKind"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/core/DataTransformation
+stad:DataTransformation rdf:type owl:Class ;
+                        rdfs:label "stad:DataTransformation"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/mls/Implementation
+stad-mls:Implementation rdf:type owl:Class ;
+                        rdfs:label "stad-mls:Implementation"^^xsd:string .
+
+
+###  http://purl.org/spatialai/stad/v2/mls/AlgorithmExecution
+stad-mls:AlgorithmExecution rdf:type owl:Class ;
+                            rdfs:label "stad-mls:AlgorithmExecution"^^xsd:string .
+
+
+###  http://qudt.org/schema/qudt/NominalScale
+qudt:Scale rdf:type owl:Class ;
+           rdfs:label "qudt:Scale"^^xsd:string .
+
+
+###  http://qudt.org/schema/qudt/NominalScale
+qudt:NominalScale rdf:type owl:Class ;
+                  rdfs:label "qudt:NominalScale"^^xsd:string .
+
+
+###  http://qudt.org/schema/qudt/OrdinalScale
+qudt:OrdinalScale rdf:type owl:Class ;
+                  rdfs:label "qudt:OrdinalScale"^^xsd:string .
+
+
+###  http://qudt.org/schema/qudt/IntervalScale
+qudt:IntervalScale rdf:type owl:Class ;
+                   rdfs:label "qudt:IntervalScale"^^xsd:string .
+
+
+###  http://qudt.org/schema/qudt/RatioScale
+qudt:RatioScale rdf:type owl:Class ;
+                rdfs:label "qudt:RatioScale"^^xsd:string .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/efive/NominalScale
+efive:NominalScale rdf:type owl:NamedIndividual ,
+                            efive:MeasurementScale ;
+                   skos:closeMatch qudt:NominalScale ;
+				   rdfs:label "NominalScale"^^xsd:string ;
+				   rdfs:comment "An instance of efive:MeasurementScale for nominal scale data"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/OrdinalScale
+efive:OrdinalScale rdf:type owl:NamedIndividual ,
+                            efive:MeasurementScale ;
+                   skos:closeMatch qudt:OrdinalScale ;
+				   rdfs:label "OrdinalScale"^^xsd:string ;
+				   rdfs:comment "An instance of efive:MeasurementScale for ordinal scale data"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/IntervalScale
+efive:IntervalScale rdf:type owl:NamedIndividual ,
+                             efive:MeasurementScale ;
+                    skos:closeMatch qudt:IntervalScale ;
+				    rdfs:label "IntervalScale"^^xsd:string ;
+				    rdfs:comment "An instance of efive:MeasurementScale for interval scale data"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/RatioScale
+efive:RatioScale rdf:type owl:NamedIndividual ,
+                          efive:MeasurementScale ;
+                 skos:closeMatch qudt:RatioScale ;
+				 rdfs:label "RatioScale"^^xsd:string ;
+				 rdfs:comment "An instance of efive:MeasurementScale for ratio scale data"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/AgeQK
+efive:AgeQK rdf:type owl:NamedIndividual ,
+                     stad:QualityKind ;
+			rdfs:label "AgeQK"^^xsd:string ;
+			rdfs:comment "A quality kind for age"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/ColorQK
+efive:ColorQK rdf:type owl:NamedIndividual ,
+                       stad:QualityKind ;
+			  rdfs:label "ColorQK"^^xsd:string ;
+			  rdfs:comment "A quality kind for color"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/ModeCalculation
+efive:ModeCalculation rdf:type owl:NamedIndividual ,
+                               stad:DataTransformation ;
+                      rdfs:label "ModeCalculation"^^xsd:string ;
+                      rdfs:comment "Calculated using one of two Python functions: statistics.mode() or statistics.multimode()"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/ModeExecution
+efive:ModeExecution rdf:type owl:NamedIndividual ,
+                             stad-mls:AlgorithmExecution ;
+                    stad-mls:executes efive:ModeImplementation ;
+                    stad-mls:realizes efive:ModeCalculation ;
+                    rdfs:label "ModeExecution"^^xsd:string ;
+                    rdfs:comment "Executed in a Python script using either the statistics.mode() or statistics.multimode() function"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/ModeImplementation
+efive:ModeImplementation rdf:type owl:NamedIndividual ,
+                                  stad-mls:Implementation ;
+                         stad-mls:implements efive:ModeCalculation ;
+                         rdfs:label "ModeImplementation"^^xsd:string ;
+                         rdfs:comment "The Python statistics module is documented at https://docs.python.org/3/library/statistics.html"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/MinimumCalculation
+efive:MinimumCalculation rdf:type owl:NamedIndividual ,
+                                  stad:DataTransformation ;
+                         rdfs:label "MinimumCalculation"^^xsd:string ;
+                         rdfs:comment "Calculated using the pandas.DataFrame.min function"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/MinimumExecution
+efive:MinimumExecution rdf:type owl:NamedIndividual ,
+                                stad-mls:AlgorithmExecution ;
+                       stad-mls:executes efive:MinimumImplementation ;
+                       stad-mls:realizes efive:MinimumCalculation ;
+                       rdfs:label "MinimumExecution"^^xsd:string ;
+                       rdfs:comment "Executed in a Python script using Pandas df.min()"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/MinimumImplementation
+efive:MinimumImplementation rdf:type owl:NamedIndividual ,
+                                     stad-mls:Implementation ;
+                            stad-mls:implements efive:MinimumCalculation ;
+                            rdfs:label "MinimumImplementation"^^xsd:string ;
+                            rdfs:comment "Pandas df.min() is documented at https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.min.html"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/PercentileCalculation
+efive:PercentileCalculation rdf:type owl:NamedIndividual ,
+                                     stad:DataTransformation ;
+                            rdfs:label "PercentileCalculation"^^xsd:string ;
+                            rdfs:comment "Calculated using a custom Python function based on the CDF method from https://jse.amstat.org/v14n3/langford.html"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/PercentileExecution
+efive:PercentileExecution rdf:type owl:NamedIndividual ,
+                                   stad-mls:AlgorithmExecution ;
+                          stad-mls:executes efive:PercentileImplementation ;
+                          stad-mls:realizes efive:PercentileCalculation ;
+                          rdfs:label "PercentileExecution"^^xsd:string ;
+                          rdfs:comment "Executed in a Python script a custom function"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/PercentileImplementation
+efive:PercentileImplementation rdf:type owl:NamedIndividual ,
+                                        stad-mls:Implementation ;
+                               stad-mls:implements efive:PercentileCalculation ;
+                               rdfs:label "PercentileImplementation"^^xsd:string ;
+                               rdfs:comment """def percentile_cdf(p, df):
+    # 100 * p is an integer in the interval [1, 99]
+    # df is a sorted (ascending) Pandas DataSeries
+    n = df.shape[0] # get the number of data values
+    pos = n * p # determine the exact (decimal) position of the (100 * p)th percentile value in the data set
+    if pos.is_integer(): # If the exact position is an integer, return the mean of the value at that position and the value at position + 1
+        return (df.iloc[int(pos)] + df.iloc[int(pos) - 1]) / 2
+    else:                # If the exact position is not an integer, take the ceiling and return the value at that position
+        idx = math.ceil(p * n) - 1
+        return df.iloc[idx]"""^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/MaximumCalculation
+efive:MaximumCalculation rdf:type owl:NamedIndividual ,
+                                  stad:DataTransformation ;
+                         rdfs:label "MaximumCalculation"^^xsd:string ;
+                         rdfs:comment "Calculated using the pandas.DataFrame.max function"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/MaximumExecution
+efive:MaximumExecution rdf:type owl:NamedIndividual ,
+                                stad-mls:AlgorithmExecution ;
+                       stad-mls:executes efive:MaximumImplementation ;
+                       stad-mls:realizes efive:MaximumCalculation ;
+                       rdfs:label "MaximumExecution"^^xsd:string ;
+                       rdfs:comment "Executed in a Python script using Pandas df.max()"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/MaximumImplementation
+efive:MaximumImplementation rdf:type owl:NamedIndividual ,
+                                     stad-mls:Implementation ;
+                            stad-mls:implements efive:MaximumCalculation ;
+                            rdfs:label "MaximumImplementation"^^xsd:string ;
+                            rdfs:comment "Pandas df.max() is documented at https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/IQRCalculation
+efive:IQRCalculation rdf:type owl:NamedIndividual ,
+                              stad:DataTransformation ;
+                     rdfs:label "IQRCalculation"^^xsd:string ;
+                     rdfs:comment "Q3 - Q1"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/IQRExecution
+efive:IQRExecution rdf:type owl:NamedIndividual ,
+                            stad-mls:AlgorithmExecution ;
+                   stad-mls:executes efive:IQRImplementation ;
+                   stad-mls:realizes efive:IQRCalculation ;
+                   rdfs:label "IQRExecution"^^xsd:string ;
+                   rdfs:comment "Executed in a Python script using built-in operations"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/IQRImplementation
+efive:IQRImplementation rdf:type owl:NamedIndividual ,
+                                 stad-mls:Implementation ;
+                        stad-mls:implements efive:IQRCalculation ;
+                        rdfs:label "IQRImplementation"^^xsd:string ;
+                        rdfs:comment "Python is documented at https://docs.python.org/3/"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/LowerInnerFenceCalculation
+efive:LowerInnerFenceCalculation rdf:type owl:NamedIndividual ,
+                                          stad:DataTransformation ;
+                                 rdfs:label "LowerInnerFenceCalculation"^^xsd:string ;
+                                 rdfs:comment "P25 - 1.5 * (P75 - P25)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/LowerInnerFenceExecution
+efive:LowerInnerFenceExecution rdf:type owl:NamedIndividual ,
+                                        stad-mls:AlgorithmExecution ;
+                               stad-mls:executes efive:LowerInnerFenceImplementation ;
+                               stad-mls:realizes efive:LowerInnerFenceCalculation ;
+                               rdfs:label "LowerInnerFenceExecution"^^xsd:string ;
+                               rdfs:comment "Executed in a Python script using built-in operations"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/LowerInnerFenceImplementation
+efive:LowerInnerFenceImplementation rdf:type owl:NamedIndividual ,
+                                             stad-mls:Implementation ;
+                                    stad-mls:implements efive:LowerInnerFenceCalculation ;
+                                    rdfs:label "LowerInnerFenceImplementation"^^xsd:string ;
+                                    rdfs:comment "Python is documented at https://docs.python.org/3/"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/UpperInnerFenceCalculation
+efive:UpperInnerFenceCalculation rdf:type owl:NamedIndividual ,
+                                          stad:DataTransformation ;
+                                 rdfs:label "UpperInnerFenceCalculation"^^xsd:string ;
+                                 rdfs:comment "P75 + 1.5 * (P75 - P25)"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/UpperInnerFenceExecution
+efive:UpperInnerFenceExecution rdf:type owl:NamedIndividual ,
+                                        stad-mls:AlgorithmExecution ;
+                               stad-mls:executes efive:UpperInnerFenceImplementation ;
+                               stad-mls:realizes efive:UpperInnerFenceCalculation ;
+                               rdfs:label "UpperInnerFenceExecution"^^xsd:string ;
+                               rdfs:comment "Executed in a Python script using built-in operations"^^xsd:string .
+
+
+###  http://www.semanticweb.org/efive/UpperInnerFenceImplementation
+efive:UpperInnerFenceImplementation rdf:type owl:NamedIndividual ,
+                                             stad-mls:Implementation ;
+                                    stad-mls:implements efive:UpperInnerFenceCalculation ;
+                                    rdfs:label "UpperInnerFenceImplementation"^^xsd:string ;
+                                    rdfs:comment "Python is documented at https://docs.python.org/3/"^^xsd:string .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( efive:StatisticalSummary
+				stad:Dataset
+				stad:DatasetDescription
+				stad:Datapoint
+				stad:DataTransformation
+				stad:QualityKind
+              )
+] .
